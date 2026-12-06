@@ -8,6 +8,8 @@ This is Week 2 of a four-week full-stack internship. It is a **standalone fronte
 there is no backend and no database yet. Week 3 adds a Node/Express/MySQL API and Week 4
 connects the two.
 
+**Repository:** <https://github.com/AdityaJoshi1027/student-management-react>
+
 ---
 
 ## Contents
