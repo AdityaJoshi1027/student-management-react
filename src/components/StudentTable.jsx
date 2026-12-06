@@ -1,0 +1,96 @@
+/**
+ * Responsive student list.
+ *
+ * Renders a real <table> on wide screens. The same markup becomes a stack of
+ * cards on narrow screens via CSS only — no JavaScript layout switching, so the
+ * content stays readable for screen readers in both cases.
+ *
+ * Props
+ *   students     array     records to show (already filtered by the parent)
+ *   totalCount   number    total records, used to tell "no data" from "no match"
+ *   onEdit       function  (student)
+ *   onDelete     function  (student)
+ */
+export default function StudentTable({ students, totalCount, onEdit, onDelete }) {
+  if (totalCount === 0) {
+    return (
+      <div className="empty-state">
+        <h3>No students yet</h3>
+        <p>Use the form above to register the first student record.</p>
+      </div>
+    );
+  }
+
+  if (students.length === 0) {
+    return (
+      <div className="empty-state">
+        <h3>No matching students</h3>
+        <p>Try a different name, roll number or email address.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="table-wrap">
+      <table className="student-table">
+        <caption className="visually-hidden">
+          Registered students. {students.length} of {totalCount} shown.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Student</th>
+            <th scope="col">Roll number</th>
+            <th scope="col">Course</th>
+            <th scope="col">Semester</th>
+            <th scope="col">Contact</th>
+            <th scope="col">
+              <span className="visually-hidden">Actions</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {students.map((student) => (
+            <tr key={student.id}>
+              <td data-label="Student">
+                <span className="student-name">{student.name}</span>
+              </td>
+              <td data-label="Roll number">
+                <code className="student-roll">{student.rollNumber}</code>
+              </td>
+              <td data-label="Course">{student.course}</td>
+              <td data-label="Semester">
+                <span className="semester-badge">Sem {student.semester}</span>
+              </td>
+              <td data-label="Contact">
+                <a className="student-email" href={`mailto:${student.email}`}>
+                  {student.email}
+                </a>
+                {student.phone && <span className="student-phone">{student.phone}</span>}
+              </td>
+              <td data-label="Actions">
+                <div className="row-actions">
+                  <button
+                    className="btn btn--small btn--ghost"
+                    type="button"
+                    onClick={() => onEdit(student)}
+                    aria-label={`Edit ${student.name}`}
+                  >
+                    Edit
+                  </button>
+                  <button
+                    className="btn btn--small btn--danger"
+                    type="button"
+                    onClick={() => onDelete(student)}
+                    aria-label={`Delete ${student.name}`}
+                  >
+                    Delete
+                  </button>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
