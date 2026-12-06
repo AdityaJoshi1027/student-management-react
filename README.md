@@ -9,6 +9,11 @@ there is no backend and no database yet. Week 3 adds a Node/Express/MySQL API an
 connects the two.
 
 **Repository:** <https://github.com/AdityaJoshi1027/student-management-react>
+**Live demo:** <https://adityajoshi1027.github.io/student-management-react/>
+
+> The live demo runs entirely in your browser. Records you add are saved to *your*
+> `localStorage`, so they are private to your browser and vanish if you clear site data.
+> That is exactly the limitation Week 3 and Week 4 fix with a real database.
 
 ---
 
@@ -227,21 +232,32 @@ npm run build      # output in dist/
 npm run preview    # check the build locally first
 ```
 
-`dist/` is a plain static bundle and can be hosted anywhere. Two options:
+`dist/` is a plain static bundle and can be hosted anywhere. No environment variables are
+needed: this week has no backend.
 
-**GitHub Pages** — push the repo, then Settings → Pages → deploy from `main` → `/ (root)`.
-Because the app is served from a subpath, set the base in `vite.config.js` first:
+### GitHub Pages — already set up
 
-```js
-export default defineConfig({
-  plugins: [react()],
-  base: '/student-management-react/',
-});
-```
+This repository deploys automatically to
+<https://adityajoshi1027.github.io/student-management-react/> via GitHub Actions.
 
-**Netlify / Vercel** — build command `npm run build`, publish directory `dist`.
+How it works:
 
-No environment variables are needed: this week has no backend.
+- `.github/workflows/deploy.yml` runs on every push to `main`: install, test, build, publish.
+- `vite.config.js` sets `base: '/student-management-react/'`. **This is required** — Pages
+  serves the app from a subpath, so without it the built `index.html` requests
+  `/assets/...` instead of `/student-management-react/assets/...` and the site shows a
+  blank page.
+- The repository setting is **Settings → Pages → Source: GitHub Actions** (not "Deploy from
+  a branch"). If that is ever switched back to a branch, the workflow's deploys are ignored.
+
+To deploy your own fork, push the repo, then set Pages to "GitHub Actions" once. After that
+every push deploys itself.
+
+### Netlify / Vercel
+
+Build command `npm run build`, publish directory `dist`. For Netlify, set the base directory
+to the repo root and leave the publish directory as `dist`. No redirects are needed — the app
+has no client-side router.
 
 ---
 
